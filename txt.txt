@@ -1,0 +1,103 @@
+                                          OQUE E UMA VARIAVEL
+Um epaço na memoria do computador, com um nome, que guarda um valor enquanto o programa roda.
+
+tipos de variaveis: let, const e var 
+
+
+JS nao permiti atribuir algo a uma variavel constante
+
+let e const na pratica
+
+let pontos = 0;
+pontos = pontos + 10;
+console.log(pontos);
+const escola = "Senac";
+escola = "Outra escola";
+
+
+let pontos = 0 cria a variável e já guarda o 
+valor 0.
+pontos = pontos + 10 pega o valor atual, 
+soma 10 e guarda de volta.
+const não aceita um novo valor: o Node.js 
+para o programa com um TypeError.
+Leia a mensagem: "Assignment to constant 
+variable" significa "atribuição a uma 
+variável constante".
+O = não é igual da matemática: significa 
+"recebe", como o <- do pseudocódigo
+
+/////////////////////////////////////////////////////////
+
+REGRAS PARA DAR NOMES: 
+EXEMPLO: camelCase: nomeCompleto, valorTotal, idadeMinima
+Pode: letras, numeros, _ e $, Sem acentos, para evitar 
+problemas.
+Nao pode: Começar com número, ter espaços ou usar palavras reservadas como let e if
+Diferencia: Maiúsculas e minúsculas:media e Media são variáveis diferentes.
+Explica: O nome diz o que guarda:precoTotal em vez de x.
+
+Convenção: valores fixos de configuração costumam ir em MAIÚSCULAS, com _ entre as palavras: const 
+TAXA_ENTREGA = 5;
+
+/////////////////////////////////////////////////////////////
+
+                                             TIPOS DE DADOS
+Número, texto, verdadeiro ou falso: cada valor tem um tipo
+ 
+ tipo        /          oq guarda                    / exemplo         / no peseudocodigo
+ number      /  numeros inteiros e decimais          / 7 6.5 -3        /     inteiro ou real
+ string      /     Texto, sempre entre aspas         /"Ana" 'Senac     /        caractere
+ boolean     /          Verdadeiro ou falso          / true false       /       logico
+ undefined   / Variável criada, mas ainda sem valor  /let resposta;     /     ----------
+ null        /  Vazio de propósito: "não tem valor"  /let cupom = null; /     ---------
+
+
+typeof: descobrindo o tipo de um valor
+console.log(typeof 42);
+console.log(typeof 6.5);
+console.log(typeof "42");
+console.log(typeof true);
+let resposta;
+console.log(typeof resposta);
+console.log(typeof null);
+
+ typeof devolve o nome do tipo de um valor ou de uma variável.
+Inteiro ou decimal, tanto faz: os dois são 
+number.
+Com aspas, "42" é string.
+Pegadinha: typeof null devolve "object". É um erro antigo da linguagem, mantido até hoje para não quebrar sites. O null continua sendo um tipo primitivo
+
+
+
+estudar:
+console.log("1" + "1");
+console.log(1 + 1);
+console.log(1 + "1");
+
+console.log(1 - "1");
+
+/////////////////////////////////////////////////////////////////////////////////////////
+
+                        Operadores e expressões
+Calcular, comparar a ordem das contas e atualizar valores
+
+Operadores aritméticos
++ soma 
+- subtraçao
+* multiplicaçao
+/ divisao             7 / 2 = 3.5
+% resto da divisao    7 % 2 = 1
+** potencia           2 ** 3 = 8
+
+OPERADORES DE ATRIBUIÇÃO
+
+Operador | É o mesmo que | Valor de x depois
+
+x += 2  | x = x + 2     | 7
+x -= 2  | x = x - 2     | 5
+x *= 2  | x = x * 2     | 10
+x /= 2  | x = x / 2     | 5
+x++     | x = x + 1     | 6
+x--     | x = x - 1     | 5
+
