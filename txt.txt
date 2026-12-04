@@ -101,3 +101,386 @@ x /= 2  | x = x / 2     | 5
 x++     | x = x + 1     | 6
 x--     | x = x - 1     | 5
 
+
+# Lógica Booleana
+
+## O que é lógica booleana?
+
+É uma forma de raciocinar em que toda afirmação é verdadeira ou falsa. Não existe meio-termo.
+
+### 1. Proposição
+
+**Uma afirmação**
+
+É uma frase que pode ser julgada como verdadeira ou falsa.
+
+Exemplo:
+
+" A idade é maior ou igual a 18."
+
+### 2. Boolean
+
+**O tipo do resultado**
+
+Em JavaScript, a resposta de uma pergunta é:
+
+- `true` = verdadeiro
+- `false` = falso
+
+Toda comparação devolve um valor booleano.
+
+### 3. Decisão
+
+**Onde isso é usado**
+
+É a pergunta dentro do losango do fluxograma.
+
+Conforme a resposta (`true` ou `false`), o programa segue um caminho ou outro.
+
+---
+
+# Operadores Relacionais
+
+Os operadores relacionais comparam dois valores e sempre retornam um resultado booleano: `true` ou `false`.
+
+| Operador | Significado               | Exemplo   | Resultado |
+|----------|---------------------------|-----------|-----------|
+| `>`      | Maior que                 | `10 > 7`  | `true`    |
+| `<`      | Menor que                 | `10 < 7`  | `false`   |
+| `>=`     | Maior ou igual a          | `7 >= 7`  | `true`    |
+| `<=`     | Menor ou igual a          | `6 <= 5`  | `false`   |
+| `===`    | Igual a (valor e tipo)    | `7 === 7` | `true`    |
+| `!==`    | Diferente (valor ou tipo) | `7 !== 7` | `false`   |
+
+## Atenção!
+
+- `=` sozinho é um operador de atribuição, ou seja, serve para guardar um valor em uma variável.
+- `===` é utilizado para comparar se dois valores são iguais, considerando o valor e o tipo.
+- `!==` verifica se dois valores são diferentes.
+
+---
+
+# Precedência de Operadores: quem é avaliado primeiro?
+
+A precedência define a ordem em que o JavaScript executa os operadores em uma expressão.
+
+## Ordem de precedência
+
+| Ordem | Operador | Significado |
+|-------|----------|-------------|
+| 1 | `()` | Parênteses (agrupamento) |
+| 2 | `!` | Negação lógica |
+| 3 | `*`, `/`, `+`, `-` | Operações matemáticas |
+| 4 | `>`, `<`, `>=`, `<=`, `===`, `!==` | Comparações |
+| 5 | `&&` | E lógico |
+| 6 | `||` | OU lógico |
+
+## 1. Contas
+
+As operações matemáticas são realizadas antes das comparações.
+
+Exemplo:
+
+```javascript
+idade + 1 >= 18
+```
+
+Primeiro, o JavaScript soma `1` à idade. Depois, verifica se o resultado é maior ou igual a `18`.
+
+## 2. Comparações
+
+As comparações são avaliadas e retornam `true` ou `false` antes dos operadores `&&` e `||`.
+
+Exemplo:
+
+```javascript
+a > 5 && b < 3
+```
+
+Primeiro, são realizadas as duas comparações. Depois, o JavaScript avalia o `&&`.
+
+## 3. && antes de ||
+
+O operador `&&` (E lógico) tem precedência maior que o operador `||` (OU lógico).
+
+Exemplo:
+
+```javascript
+true || false && false
+```
+
+Resultado:
+
+```javascript
+true
+```
+
+Isso acontece porque o `&&` é avaliado primeiro:
+
+```javascript
+true || (false && false)
+true || false
+true
+```
+
+## 4. Parênteses
+
+Os parênteses podem mudar a ordem de avaliação e deixar a expressão mais clara.
+
+Exemplo:
+
+```javascript
+(true || false) && false
+```
+
+Resultado:
+
+```javascript
+false
+```
+
+Primeiro, o JavaScript avalia o que está dentro dos parênteses:
+
+```javascript
+true && false
+false
+```
+
+## Atenção ao operador !
+
+O operador `!` (negação lógica) possui alta precedência e é avaliado antes dos operadores de comparação.
+
+Exemplo incorreto para negar a comparação:
+
+```javascript
+!idade > 18
+```
+
+Nesse caso, o `!` é aplicado ao valor de idade antes da comparação.
+
+Forma correta:
+
+```javascript
+!(idade > 18)
+```
+
+Assim, primeiro o JavaScript compara a idade com `18` e depois inverte o resultado.
+
+---
+
+# Operadores de Atribuição
+
+Os operadores de atribuição permitem atualizar o valor de uma variável de forma simplificada.
+
+| Operador | Equivalente    | Resultado |
+|----------|----------------|-----------|
+| `x += 2` | `x = x + 2`    | `7`       |
+| `x -= 2` | `x = x - 2`    | `5`       |
+| `x *= 2` | `x = x * 2`    | `10`      |
+| `x /= 2` | `x = x / 2`    | `5`       |
+| `x++`    | `x = x + 1`    | `6`       |
+| `x--`    | `x = x - 1`    | `5`       |
+
+## Entendendo os operadores
+
+- `+=` soma um valor à variável.
+- `-=` subtrai um valor da variável.
+- `*=` multiplica o valor da variável.
+- `/=` divide o valor da variável.
+- `++` incrementa a variável em 1.
+- `--` decrementa a variável em 1.
+
+---
+
+# Resumo geral
+
+- **Lógica booleana:** trabalha com verdadeiro (`true`) e falso (`false`).
+- **Operadores relacionais:** comparam valores.
+- **Precedência:** determina a ordem de execução dos operadores.
+- **Operadores lógicos:** combinam condições usando `&&`, `||` e `!`.
+- **Operadores de atribuição:** permitem modificar valores de variáveis.
+
+Erros clássicos no if
+Três erros que não mostram mensagem de erro: o programa roda, mas faz a coisa errada.
+= no lugar de ===
+if (idade = 18) não compara: 
+guarda 18 em idade.
+Como 18 é truthy, o if sempre 
+executa.
+; depois da condição
+if (idade >= 18); termina o if 
+ali mesmo.
+O bloco { } seguinte executa 
+sempre, para qualquer idade.
+Esquecer as chaves
+Sem { }, só a primeira linha 
+depois do if fica dentro dele.
+As outras executam sempre.
+Dica do VS Code: Shift + Alt + F formata o código e deixa a indentação certa. Se o recuo ficar estranho, 
+desconfie do if
+
+
+Teste de mesa: qual caminho o programa segue?
+
+Teste de mesa do situacao.js
+
+Escolha casos que passem por todos os caminhos, incluindo os valores-limite.
+
++------+----------------------+-----------+-----------+--------------------------------------+
+| Caso | Media e frequencia   | 1º if: && | 2º if: || | Saida na tela                        |
++------+----------------------+-----------+-----------+--------------------------------------+
+|  1   | 8 e 80               |   true    |   false   | Aprovado!                            |
+|  2   | 8 e 70               |   false   |   true    | Atenção: procure o professor.        |
+|  3   | 6 e 90               |   false   |   true    | Atenção: procure o professor.        |
+|  4   | 7 e 75 (limite)      |   true    |   false   | Aprovado!                            |
++------+----------------------+-----------+-----------+--------------------------------------+
+
+Desvio de fluxo:
+Quando a condição é false, o teste de mesa pula as linhas do bloco.
+
+Marque no caderno quais linhas foram executadas em cada caso.
+
+
+/////////////////////////
+
+
+ATIVIDADE: TABELA-VERDADE E DECISÕES SIMPLES
+
+Faça o teste de mesa de cada programa antes de rodar no Node.js.
+
+--------------------------------------------------
+1. TABELA-VERDADE
+--------------------------------------------------
+
+Enunciado:
+Monte a tabela-verdade de A && !B e de !(A || B).
+
+Use:
+E, OU e NÃO.
+
+Teste com:
+As 4 combinações de A e B.
+
+Tabela:
+
+A     B     A && !B     !(A || B)
+V     V        F             F
+V     F        V             F
+F     V        F             F
+F     F        F             V
+
+
+--------------------------------------------------
+2. MAIOR DE IDADE
+--------------------------------------------------
+
+Enunciado:
+Ler a idade e, se for 18 ou mais, mostrar
+"Maior de idade".
+
+Use:
+if simples.
+
+Teste com:
+17, 18 e 30.
+
+Resultado esperado:
+
+Idade    Saída
+17       Não mostra mensagem
+18       Maior de idade
+30       Maior de idade
+
+
+--------------------------------------------------
+3. DESCONTO NA COMPRA
+--------------------------------------------------
+
+Enunciado:
+Compra de 100 ou mais ganha 10% de desconto.
+Ler o valor e mostrar o valor final.
+
+Use:
+let e if.
+
+Teste com:
+99, 100 e 250.
+
+Resultado esperado:
+
+Compra    Valor final
+99        99
+100       90
+250       225
+
+
+--------------------------------------------------
+4. NOTA INVÁLIDA
+--------------------------------------------------
+
+Enunciado:
+Ler uma nota e, se estiver fora de 0 a 10,
+mostrar "Nota inválida".
+
+Use:
+|| ou !
+
+Teste com:
+-1, 0, 10 e 11.
+
+Resultado esperado:
+
+Nota    Saída
+-1      Nota inválida
+0       Nota válida
+10      Nota válida
+11      Nota inválida
+
+
+--------------------------------------------------
+5. DESAFIO: ENTRADA NO FILME
+--------------------------------------------------
+
+Enunciado:
+Entra no filme quem tem 16 anos ou mais,
+ou quem está com os pais.
+
+Use:
+&& e ||.
+
+Teste com:
+15 sem pais, 15 com pais e 18.
+
+Resultado esperado:
+
+Idade    Com os pais    Entrada
+15       Não            Negada
+15       Sim            Permitida
+18       Não            Permitida
+
+
+--------------------------------------------------
+ENTREGA
+--------------------------------------------------
+
+- Tabelas-verdade na folha.
+- Arquivos .js dentro da pasta NODE.
+
+Os enunciados 1 a 4 são obrigatórios.
+O enunciado 5 é desafio.
+
+
+Encerramento
+Hoje o programa aprendeu a fazer perguntas e a decidir.
+Relacionais
+Comparações devolvem true ou 
+false. Sempre === e !==.
+Lógicos
+&&, || e !, com a tabela-verdade 
+para conferir cada combinação.
+if simples
+Um bloco que só executa quando 
+a condição é verdadeira, testado 
+com teste de mesa.
+Próxima aula: if/else, else if, switch e o operador ternário. O programa vai escolher entre vários caminhos
+
