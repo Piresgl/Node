@@ -38,7 +38,7 @@ while (entradaUsuario !== SENHA){
     entradaUsuario = leitor ("Redigite sua senha: ")
 }
 console.log("Acesso liberado!")*/
-
+/*
 const leitor = require("Prompt-sync")();
 
 let = Idade;
@@ -48,3 +48,4 @@ do {
 } while(idade < 0 || idade > 110 || Number.isNaN(idade));
 
 console.log(`\nIdade registrada: ${idade}`);
+*/
